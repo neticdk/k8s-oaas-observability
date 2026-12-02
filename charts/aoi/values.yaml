@@ -108,10 +108,14 @@ prometheus:
   priorityClassName: null
   podAnnotations: {}
   podSecurityContext:
-    allowPrivilegeEscalation: false
     runAsUser: 1000
     runAsGroup: 3000
     fsGroup: 2000
+    runAsNonRoot: true
+  securityContext:
+    allowPrivilegeEscalation: false
+    runAsUser: 1000
+    runAsGroup: 3000
     runAsNonRoot: true
     readOnlyRootFilesystem: true
     capabilities:
@@ -511,7 +515,6 @@ alerting:
               cpu: 10m
               memory: 96Mi
           securityContext:
-            enabled: true
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
